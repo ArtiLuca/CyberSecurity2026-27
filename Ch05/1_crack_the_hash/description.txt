@@ -1,0 +1,9 @@
+Passwords should be easily memorable. Or shouldn't they?!?
+Well, it doesn't matter now. Your grandma doesn't remember which of the many passwords she needs to access her Nestflix account and they are about to release a new episode of her favorite show[1] _TODAY_. This is an emergency!!!!11111
+
+Hash: `ee684912c7e588d03ccb40f17ed080c9`
+
+Note: No special flag, just recover and report the password
+
+
+[1]: https://nestflix.fun/the-nests-of-netherfield/
