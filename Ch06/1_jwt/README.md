@@ -49,7 +49,7 @@ I used a script `jwt_script.py` in which I consider only the `Payload` field of 
 **How does it work? (Cause/Effect)**:  
 Since the encoding used is *Base64Url* I have to add padding (`=`) to make sure the length is divisible by 4 before decoding into bytes, and then into *UTF-8*.
 
-To inspect the contents of the `Payload` I created a JSON dictionary for mapping key $\rarr$ value, using `payload_dictionary = json.loads(payload_string)`.  
+To inspect the contents of the `Payload` I created a JSON dictionary for mapping key $\rightarrow$ value, using `payload_dictionary = json.loads(payload_string)`.  
 I then inspected the contents by printing to shell with `print(json.dumps(payload_dictionary, indent=4))`. This revealed the field `flag:` containing the flag. 
 
 
