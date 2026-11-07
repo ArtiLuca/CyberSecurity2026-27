@@ -35,7 +35,7 @@ Since the description gives the original data as well as its encrypted version, 
 
 **Description**: XOR Properties & Repeated Key Stream used for different messages
 
-Since **XOR** is reversible, I can recover the key stream by *XORing* the original data and its encrypted version. Since the same secret key is re-used, I can use the recovered key stream to also decrypt the encrypted flag.
+Since **XOR** is reversible, I can recover the key stream by *XORing* the original data and its encrypted version. Since the same secret key is reused, I can use the recovered key stream to also decrypt the encrypted flag.
 
 
 
@@ -44,7 +44,7 @@ Since **XOR** is reversible, I can recover the key stream by *XORing* the origin
 **Name**: Known-plaintext XOR attack
 
 **Description**:  
-I implemented a Python script `ready_xor_not_script.py` to recover the **XOR key** using the the plaintext and the encrypted data, to then use it to decrypt the flag.
+I implemented a Python script `ready_xor_not_script.py` to recover the **XOR key** using the plaintext and the encrypted data, and then use it to decrypt the flag.
 
 **How does it work? (Cause/Effect)**:  
 I first decoded the encrypted data and flag from *Base64* into bytes and then also converted the given plaintext into *UTF-8* bytes.
@@ -63,7 +63,7 @@ I could still recover the key stream used to encrypt the known message, but I co
 
 ### 6. Comments
 
-The exercise name hinted at the use of **XOR**. Also, since both the original and encrypted data were provided I thought about using *XORs reversible* property to recover the key.  
-Once I recovered the *key stream* I noticed that it consisted of the same 4-byte key, `e4Bn`, being repeated.  
+The exercise name hinted at the use of **XOR**. Also, since both the original and encrypted data were provided, I thought about using XOR's *reversibility* property to recover the key.  
+Once I recovered the *key stream*, I noticed that it consisted of the same 4-byte key, `e4Bn`, being repeated.  
 The final flag `Alpacaman` also fits the hint about combining two names or animals for the final flag: in this case *Alpaca* and *man* (which in my head is a single animal...)
 
