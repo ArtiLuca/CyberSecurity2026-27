@@ -1,0 +1,3 @@
+My friend told me about JWT. They are super secure way to store session information. Google uses them, Microsoft uses them, now I use them as well. Check this out #omg_so_secure
+
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoibWFydGluIiwiYWRtaW4iOnRydWUsImV4cGlyYXRpb24iOjE1MTYyMzkwMjIsImZsYWciOiJTUFJJVFp7QSBncm91cCBvZiBjcm93cyBpcyBjYWxsZWQgYSBNdXJkZXJ9In0.8PCT2Y1hJxf-Ag3FVVLXl4kaYqPDBbJAr0oXjY-zmbU
