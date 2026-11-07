@@ -21,7 +21,7 @@ Write-up
 
 **Flag**: `INSA{c1807a0b6d7713274d7bf3c6477562ac47570e452f77b7d202b81e149172d6a7}`
 
-I did not follow the usual Vulnerability/Weakness/Exploit/Countermeasure template for this one as there is not too much to say...
+I did not follow the usual Vulnerability/Weakness/Exploit/Countermeasure template for this one, as there is not much to say...
 
 The description hints at the flag format being INSA{...} and that the attacker would be `0xdeadbeef` before finishing the work. 
 
