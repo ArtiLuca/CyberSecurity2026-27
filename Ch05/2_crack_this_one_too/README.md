@@ -29,17 +29,17 @@ Write-up
 **Description**:  
 The description gives the raw (*unsalted*) hash generated using **SHA-1** along with the partially complete flag, with exactly four fixed-position characters missing.
 
-Since the hash in unsalted and only four characters are missing, the set of possible combinations is not too large. I can use a **brute-force mask** attack to crack the hash rather quickly.
+Since the hash is unsalted and only four characters are missing, the set of possible combinations is not too large. I can use a **brute-force mask** attack to crack the hash rather quickly.
 
 **How did you identify it?**:  
-Using CyberChef's *Analyze Hash* function, which listed **SHA-1** as a candiate hash.
+Using CyberChef's *Analyze Hash* function, which listed **SHA-1** as a candidate hash.
 
 
 ### 3. Weakness
 
 **Description**: Unsalted Hash & Partially complete flag
 
-Since the flag is given with only four characters missing, knowing that **SHA-1** hash was used makes cracking the hash relatively fast. Most modern GPUs can go through all the possible combinations in less than a second.
+Since the flag is given with only four characters missing, knowing that a **SHA-1** hash was used makes cracking the hash relatively fast. Most modern GPUs can go through all the possible combinations in less than a second.
 
 ### 4. Exploit
 
@@ -55,7 +55,7 @@ hashcat -a 3 -m 100 712b6bed37b035848180f5a1da6e02b52027f924 "SPRITZ{a_deal_is_a
 **How does it work? (Cause/Effect)**:  
 This performs a **brute-force mask** attack that tests all possible character-replacement combinations, applying the **SHA-1** hash for each one and checking it against the given hash value. 
 
-Although its slightly more computational-heavy compared to the dictionary attack in the first exercise, it still works relatively quickly given the message length and relatively small set of combinations to check. In less than 1 second the operation terminated with the match found, with the missing characters being `seal`.
+Although it is slightly more computationally heavy compared to the dictionary attack in the first exercise, it still works relatively quickly given the message length and relatively small set of combinations to check. In less than 1 second, the operation terminated with the match found, with the missing characters being `seal`.
 
 
 ### 5. Countermeasures
@@ -64,9 +64,9 @@ Although its slightly more computational-heavy compared to the dictionary attack
 Avoid disclosing most of the flag while leaving only a few characters unknown.
 
 **How would it affect your exploit?**:  
-Without a partially-complete plaintext, I could no longer use a simple four-character `hashcat` mask to exhaust the possible combinations quickly.
+Without a partially complete plaintext, I could no longer use a simple four-character `hashcat` mask to exhaust the possible combinations quickly.
 
 ### 6. Comments 
 
-If I knew the four missing characters were lowercase letters I could have used `?l` as the placeholder value. Although the difference in computation is negligible, it does reduce the possible combination set size, which is worth noting.
+If I knew the four missing characters were lowercase letters, I could have used `?l` as the placeholder value. Although the difference in computation is negligible, it does reduce the possible combination set size, which is worth noting.
 
