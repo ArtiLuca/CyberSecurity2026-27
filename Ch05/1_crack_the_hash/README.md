@@ -28,7 +28,7 @@ Write-up
 
 **Description**:  
 The description gives the raw hash value `ee684912c7e588d03ccb40f17ed080c9`, which turned out to be a raw **MD5** hash.  
-Specifically an *unsalted MD5* hash, meaning vulnerable to a fast direct **dictionary attack** using the wordlist. 
+Specifically, an *unsalted MD5* hash, meaning it is vulnerable to a fast direct **dictionary attack** using the wordlist. 
 
 **How did you identify it?**:  
 Using CyberChef's *Analyze Hash* function, it showed **MD5** as a possible hash function used to generate it.
@@ -38,7 +38,7 @@ Using CyberChef's *Analyze Hash* function, it showed **MD5** as a possible hash 
 
 **Description**: Weak Password & Unsalted Hash
 
-The password is given in `wordlist.txt` and the stored hash value is given as a raw **MD5** hash. Since the hash is unsalted, a direct dictionary attack using `hashcat` makes testing all the candidate passwords in the wordlist for a match incredibely fast.
+The password is given in `wordlist.txt` and the stored hash value is given as a raw **MD5** hash. Since the hash is unsalted, a direct dictionary attack using `hashcat` makes testing all the candidate passwords in the wordlist for a match incredibly fast.
 
 
 ### 4. Exploit
@@ -46,7 +46,7 @@ The password is given in `wordlist.txt` and the stored hash value is given as a 
 **Name**: Hashcat Dictionary Search
 
 **Description**:  
-After finding that the password given was generated using MD5 hash, I used `hashcat` along with the given `wordlist.txt` file to perform a direct dictionary attack.  
+After finding that the password given was generated using an **MD5** hash, I used `hashcat` along with the given `wordlist.txt` file to perform a direct dictionary attack.  
 
 As shown in the slides, using the command below cracks the hash rather quickly:
 
@@ -57,13 +57,13 @@ hashcat -a 0 -m 0 hashes.txt wordlist.txt
 **How does it work? (Cause/Effect)**:  
 The command above uses a dictionary attack `-a 0` using **MD5** as the hash type `-m 0`, using the hash stored in `hashes.txt` and the given file `wordlist.txt`. 
 
-The **hashcat** command inspect each password in the txt file, applying the **MD5** hash function, and comparing it with the target hash, skipping mismatches, and stopping once it finds a *match*.
+The **hashcat** command inspects each password in the txt file, applies the **MD5** hash function, and compares it with the target hash, skipping mismatches and stopping once it finds a *match*.
 
 
 ### 5. Countermeasures
 
 **Name and briefly describe one Countermeasure**:  
-Use password-hashing algorithms such as **Argon2id** with unique random salt for each password.
+Use password-hashing algorithms such as **Argon2id** with a unique random salt for each password.
 
 **How would it affect your exploit?**:  
 It would make a dictionary attack significantly slower and computationally more expensive.
@@ -73,5 +73,5 @@ It would make a dictionary attack significantly slower and computationally more 
 
 I wonder how this would have been if I was not given a wordlist file? There must be someplace to find large password dictionaries, probably...
 
-But what if it was much longer with no immediately discernable patterns or words, so less human-style in choice?   
+But what if it was much longer with no immediately discernible patterns or words, so less human-style in choice?   
 
