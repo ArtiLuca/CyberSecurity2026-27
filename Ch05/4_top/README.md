@@ -64,11 +64,11 @@ I first read the encrypted file `top_secret` in binary mode (`rb`) and obtained 
 1. The original message *XORed* with the generated key
 2. The timestamp *XORed* with the constant byte `0x88`
 
-Since the timestamp doesnt necessarily have a fixed-length, I first determine its length dynamically by iterating over the ciphertext in reverse, *XORing* each byte with `0x88` and checking whether the result corresponds to a valid timestamp value (`0-9` or `.`), upadating a length counter if it is and breaking from the loop if not.
+Since the timestamp doesn't necessarily have a fixed length, I first determine its length dynamically by iterating over the ciphertext in reverse, *XORing* each byte with `0x88` and checking whether the result corresponds to a valid timestamp value (`0-9` or `.`), updating a length counter if it is and breaking from the loop if not.
 
 Once I find the length of the timestamp, I split the ciphertext into `encrypted_message` and `encrypted_timestamp`.
 
-I then *XOR* each byte of `encrypted_timestamp` with the byte `0x88` to obtain the original timestamp, and then set is as the *seed* for the **PRNG**.
+I then *XOR* each byte of `encrypted_timestamp` with the byte `0x88` to obtain the original timestamp, and then set it as the *seed* for the **PRNG**.
 
 ```py
 random.seed(curr_time)
@@ -95,6 +95,6 @@ Without directly recovering the seed from the ciphertext, I could no longer repr
 
 ### 6. Comments
 
-This challenge took longer than expected, and I tried not to use hints. To not flood the Comment section, a more detailed version of my original notes/process can be found in `original_notes.md`
+This challenge took longer than expected, and I tried not to use hints. To not flood the comments section, a more detailed version of my original notes/process can be found in `original_notes.md`
 
 
