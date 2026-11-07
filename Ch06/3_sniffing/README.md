@@ -39,7 +39,7 @@ Following the *TCP Stream* revealed the *Authorization: Basic* header used by th
 
 **Description**:  
 *HTTP Basic Authentication* uses *Base64* encoding to represent the login credentials.  
-Since **encoding** is not **encryption**, anyone that can inspect the unencrypted HTTP traffic can decode the username and password.
+Since **encoding** is not **encryption**, anyone who can inspect the unencrypted HTTP traffic can decode the username and password.
 
 
 ### 4. Exploit
@@ -63,9 +63,9 @@ The fact that the same **TCP Stream** contains the server's response `HTTP/1.1 2
 Using **HTTPS/TLS** to encrypt HTTP communication, including the authentication headers.
 
 **How would it affect your exploit?**:  
-An attacker capturing network traffic can no longer directly reand and decode the authentification credentials.
+An attacker capturing network traffic can no longer directly read and decode the authentication credentials.
 
 
 ### 6. Comments
 
-I later discovered that Wireshark has the filter `http.authbasic` that directly displays packets containing HTTP Basic authentification information.
+I later discovered that Wireshark has the filter `http.authbasic` that directly displays packets containing HTTP Basic authentication information.
