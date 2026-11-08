@@ -25,13 +25,11 @@ Write-up
 
 **Name**: Information Exposed through Timer Redirect
 
-**Description**:  
-Navigating to the given address shows the text *Get your flag* with a hyperlink in *flag*. Clicking the hyperlink seems to show the page with the flag, but only for a brief instant before redirecting me to the address `http://127.0.0.1:8095/too_slow` with the text **Too slow** and *Maybe you want to try again.*, with *try again* as a hyperlink. 
+**Description**: Navigating to the given address shows the text *Get your flag* with a hyperlink in *flag*. Clicking the hyperlink seems to show the page with the flag, but only for a brief instant before redirecting me to the address `http://127.0.0.1:8095/too_slow` with the text **Too slow** and *Maybe you want to try again.*, with *try again* as a hyperlink. 
 
 Clicking on this brings me back to the starting page. So it seems to be going in a loop, always displaying the sensitive data (flag) for an instant before redirecting me. Still, I am visiting the page, even if only for an instant, so the sensitive data is still being delivered at one point.
 
-**How did you identify it?**:  
-Since the text says *Too slow*, it seems that the browser redirects me after a short delay for some reason.
+**How did you identify it?**: Since the text says *Too slow*, it seems that the browser redirects me after a short delay for some reason.
 
 I inspected what was happening by going to *Developer Tools -> Network* and found the document `too_slow` along with another document `flag`, which seemed to appear and then quickly disappear just as I was being redirected. 
 
@@ -42,8 +40,7 @@ Inspecting the *HTTP response body* of the `flag` document, I found the culprit 
 
 ### 3. Weakness
 
-**Description**:  
-The sensitive data (flag) is relying on protection through a forced redirect after a short time interval.  
+**Description**: The sensitive data (flag) relies on protection through a forced redirect after a short time interval ($250ms$).  
 However, since JavaScript runs in the user's browser, simply redirecting the page does not remove the fact that the sensitive data was visited (even if for but an instant). 
 
 In general, access control to the server should not depend on restrictions based on the user. 
@@ -53,8 +50,7 @@ In general, access control to the server should not depend on restrictions based
 
 **Name**: HTTP Response Inspection & Preserving Network Logs after Redirect
 
-**Description**:  
-Enabling the **Keep logs** option in the *Network* section allowed me to capture the data being delivered and inspect the *HTML response body* of the *Response header*, containing the flag.
+**Description**: Enabling the **Keep logs** option in the *Network* section allowed me to capture the data being delivered and inspect the *HTML response body* of the *Response header*, containing the flag.
 
 I also found the culprit of the redirect to be a JavaScript:
 
@@ -67,19 +63,16 @@ I also found the culprit of the redirect to be a JavaScript:
 </script>
 ```
 
-**How does it work? (Cause/Effect)**:  
-By keeping a log of the network, I can inspect the *HTTP response* containing the sensitive data (flag).
+**How does it work? (Cause/Effect)**: By keeping a log of the network, I can inspect the *HTTP response* containing the sensitive data (flag).
 
 Since the sensitive data was delivered and logged, even if the redirect happens, I can still inspect the captured HTML response body and find the flag.
 
 
 ### 5. Countermeasures
 
-**Name and briefly describe one Countermeasure**:  
-Having the server display the sensitive information only after performing authorisation checks.
+**Name and briefly describe one Countermeasure**: Having the server display the sensitive information only after performing authorisation checks.
 
-**How would it affect your exploit?**:  
-If the server performed authorisation checks, blocking on any unauthorised access, the sensitive information would never be delivered to the user, making the exploit used not work anymore. 
+**How would it affect your exploit?**: If the server performed authorisation checks, blocking on any unauthorised access, the sensitive information would never be delivered to the user, making the exploit used not work anymore. 
 
 
 ### 6. Comments
