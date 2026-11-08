@@ -22,28 +22,51 @@ Write-up
 
 ### 2. Vulnerability
 
-**Name**: Granting Permissions via Editing Cookie
+**Name**: Exposed User Credentials & Granting Admin Permissions via Editing a Cookie
 
-**Description**:  
+**Description**: The login credentials for a development tester account were left for anyone to find in the HTML of the login page.
 
-**How did you identify it?**: TODO
+Other than the exposed credentials, the application relies on information stored in a browser cookie to determine the user's permissions. Since users can edit cookies, this means they could potentially grant themselves admin privileges.
+
+**How did you identify it?**: Navigating to the given address brought me to a page prompting me to *login*, which contained a link directing me to the **Das Blog Login Page**.
+
+Inspecting *Developer Tools -> Network -> Response* for `login.php`, I found a little HTML comment exposing tester account credentials (apparently a footnote left by the programmer...?).
+
+After logging in as the tester account, I found a cookie named `permissions`, set to user, which made me suspect I could modify it to obtain admin privileges.
 
 
 ### 3. Weakness
 
-**Description**: The server relies on the browser cookie for authorisation, instead of relying on trusted information stored on its end.  
+**Description**: The server relies on the browser cookie for authorisation, instead of relying on trusted information stored on its end.
+
 Since users can edit cookies, blindly trusting the privileges/permissions within them allows anyone to access the page with admin privileges.
 
-Also, the *HTML body* in the *Response header* contained login credentials accessible to anyone inspecting the code.
+Also, the *HTML response body* contained login credentials accessible to anyone inspecting the code.
 
 
 ### 4. Exploit
 
 **Name**: Login using Tester Credentials and Modify Administrative Privileges
 
-**Description**: TODO
+**Description**: I inspected the HTML response body of `login.php` and found a comment left over (probably by mistake) containing the **username** and **password** for a development tester account:
 
-**How does it work? (Cause/Effect)**: TODO
+```text
+<!-- Development test account: user: JohnsTestUser, pass: AT3stAccountForT3sting -->
+```
+
+I logged in using these credentials, which was successful, showing the message:
+
+```text
+You are now logged in as JohnsTestUser with permissions user.
+```
+
+After logging in, I checked *Developer Tools -> Application -> Cookies* and found the cookie `permissions`, set to `user`.
+
+I edited this to `admin`, saved the change, and reloaded the page. This granted me access to **Das Blog** with admin privileges, displaying the flag.
+
+**How does it work? (Cause/Effect)**: The exposed credentials allowed me to log in as a tester account with limited permissions.
+
+However, since the server trusts the value stored in the browser cookie, changing `permissions=user` to `permissions=admin` was enough to trick the server into granting administrative access, even though the account originally only had user permissions.
 
 
 ### 5. Countermeasures
@@ -57,20 +80,8 @@ Also, probably removing the login credentials for the development testers would 
 
 ### 6. Comments
 
-**NOTE** I don't know if it was intended, but navigating to port `8092` did not work, but navigating to `8094` brought me to **Das Blog**.
+**Note**: I don't know if it was intended, but navigating to port `8092` did not work, but navigating to `8094` brought me to **Das Blog**.
 
+This reminded me of what was said in Lecture 6 about how:
 
-Inspecting the *Network* in developer tools I found a cookie `PHPSESSID=4dhjfiigb6ru2tve4f0ut8p4tv` for `127.0.0.1`, indicating a possible PHP session being logged/maintained by the server (makes sense, since it is login auth)
-
-I was prompted to *login* which was in hyperlink text. I opened the hyperlink in a new tab and was brought to the **Das Blog Login Page** at address `http://127.0.0.1:8094/login.php`.
-
-Inspecting *Developer Tools -> Network* and inspecting the *Responde Header* of `login.php` I found a little footnote in the HTML above body:
-
-Inspecting the *Response Header* and the HTML body within, I found the text: `<!-- Development test account: user: JohnsTestUser, pass: AT3stAccountForT3sting -->` (apparently a footnote left by the programmer...?)
-
-This reminded me of what was said in Lecture 6 about how *Users tend to write down passwords (e.g. post-it near the protected device; Deviced with pre-configured passwords)*, in this case as a ittle footnote probably for whoever wrote it (and forgot to remove it) making it vulnerable to an attack. 
-
-I logged in using the **username** `JohnsTestUser` and **password** `AT3stAccountForT3sting` and upon logging I got the message:  
-*You are now logged in as JohnsTestUser with permissions user*.
-
-I then went back to the initial tab with the *login* and checked the same cookie `login.php` from before and now found that it had a field **permissions** set to `user`. I edited this to `admin` and reloaded the page, which successfully logged me into **Das Blog**, displaying the key: `flag{C00ki3s_c4n_b33_ch4ng3d_?}`
+> Users tend to write down passwords (e.g., post-it near the protected device; device with pre-configured passwords)
