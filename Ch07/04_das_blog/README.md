@@ -32,7 +32,7 @@ Write-up
 ### 3. Weakness
 
 **Description**:  
-The server relies on the browser cookie for authorisation, instead of relying on trusted information stored somewhere on its end.  
+The server relies on the browser cookie for authorisation, instead of relying on trusted information stored on its end.  
 Since users can edit cookies, blindly trusting the privileges/permissions within them allows anyone to access the page with admin privileges.
 
 Also, the *HTML body* in the *Response header* contained login credentials accessible to anyone inspecting the code.
@@ -40,7 +40,7 @@ Also, the *HTML body* in the *Response header* contained login credentials acces
 
 ### 4. Exploit
 
-**Name**: Login using Tester Credentials and Modify Aministrative Privileges
+**Name**: Login using Tester Credentials and Modify Administrative Privileges
 
 **Description**: TODO
 
@@ -53,14 +53,14 @@ Also, the *HTML body* in the *Response header* contained login credentials acces
 Having the server check authorization using trusted information stored on its end.
 
 **How would it affect your exploit?**:  
-Modifying `permissions=user` to `permissions=admin` would no longer grant admin privileges since the serve would find a mismatch in the trusted information it has.
+Modifying `permissions=user` to `permissions=admin` would no longer grant admin privileges since the server would find a mismatch in the trusted information it has.
 
 Also, probably removing the login credentials for the development testers would be wise... 
 
 
 ### 6. Comments
 
-**NOTE** I don't know if it was intended but navigating to port `8092` did not work, but navigating to `8094` brought me to **Das Blog**.
+**NOTE** I don't know if it was intended, but navigating to port `8092` did not work, but navigating to `8094` brought me to **Das Blog**.
 
 
 Inspecting the *Network* in developer tools I found a cookie `PHPSESSID=4dhjfiigb6ru2tve4f0ut8p4tv` for `127.0.0.1`, indicating a possible PHP session being logged/maintained by the server (makes sense, since it is login auth)
