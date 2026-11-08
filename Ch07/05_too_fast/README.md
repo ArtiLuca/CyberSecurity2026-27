@@ -77,7 +77,7 @@ Since the sensitive data was delivered and logged, even if the redirect happens,
 
 ### 6. Comments
 
-The culprit of the redirect was the JavaScript `setTimeout()` script, which also explains why I was being redirected so fast, only after *250ms*. 
+The culprit of the redirect was the JavaScript `setTimeout()` script, which also explains why I was being redirected so fast, only after $250ms$. 
 
 To confirm this, I went to *Sources -> Event Listeners breakpoint* and checked the **Timer** box. Specifically, I enabled the **Timer** breakpoints in *Developer Tools*, except for `setTimeout`. 
 
