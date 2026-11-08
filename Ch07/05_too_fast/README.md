@@ -43,7 +43,7 @@ Inspecting the *HTTP response body* of the `flag` document, I found the culprit 
 **Description**: The sensitive data (flag) relies on protection through a forced redirect after a short time interval ($250ms$).  
 However, since JavaScript runs in the user's browser, simply redirecting the page does not remove the fact that the sensitive data was visited (even if for but an instant). 
 
-In general, access control to the server should not depend on restrictions based on the user. 
+In general, access control to the server should not depend on restrictions based on the user's environment.
 
 
 ### 4. Exploit
