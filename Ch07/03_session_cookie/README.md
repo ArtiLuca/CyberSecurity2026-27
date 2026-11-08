@@ -41,24 +41,21 @@ Decoding this in the shell with `echo eyJ1c2VyIjogIkFsaWNlIiwgImFkbWluIjogZmFsc2
 
 ### 3. Weakness
 
-**Description**:  
-The server accepts the information stored in the **user token** without verifying the integrity of the client-supplied authorization data, blindly trusting the value stored in the field `admin`.
+**Description**: The server accepts the information stored in the **user token** without verifying the integrity of the client-supplied authorization data, blindly trusting the value stored in the field `admin`.
 
 
 ### 4. Exploit
 
 **Name**: Cookie Modification
 
-**Description**:  
-Since users can edit cookies, I can trick the system into granting Alice administrative privileges by simply changing her **admin** field to `true` in the provided **user token**.
+**Description**: Since users can edit cookies, I can trick the system into granting Alice administrative privileges by simply changing her **admin** field to `true` in the provided **user token**.
 
 I changed it to `{"user": "Alice", "admin": true}`, then encoded it back into *Base64* using the shell with the command:  
 `echo -n '{"user": "Alice", "admin": true}' | base64`, yielding the newly *Base64*-encoded value `eyJ1c2VyIjogIkFsaWNlIiwgImFkbWluIjogdHJ1ZX0=`.
 
 I then went back to the **user token** cookie found and edited the value with this new one and reloaded the page, successfully gaining administrative access.
 
-**How does it work? (Cause/Effect)**:  
-The application receives the modified cookie containing the modified admin privileges.
+**How does it work? (Cause/Effect)**: The application receives the modified cookie containing the modified admin privileges.
 
 The server accepts the modified privileges, successfully logging in as if having admin privileges and displaying the successful login by showing the text:
 
@@ -68,14 +65,11 @@ Here is SPRITZ:{cookies_are_untrusted_user_inputs}
 ```
 
 
-
 ### 5. Countermeasures
 
-**Name and briefly describe one Countermeasure**:  
-Instead of blindly trusting the information stored in the cookie, the server could determine the user's privileges through other information stored on its end and then compare.
+**Name and briefly describe one Countermeasure**: Instead of blindly trusting the information stored in the cookie, the server could determine the user's privileges through other information stored on its end and then compare.
 
-**How would it affect your exploit?**:  
-Changing the browser cookie would not be enough to *trick* the server into granting admin privileges, as it would compare the trusted information on its end with the modified cookie, find a mismatch, and not allow login.
+**How would it affect your exploit?**: Changing the browser cookie would not be enough to *trick* the server into granting admin privileges, as it would compare the trusted information on its end with the modified cookie, find a mismatch, and not allow login.
 
 
 ### 6. Comments
