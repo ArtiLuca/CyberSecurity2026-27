@@ -26,7 +26,7 @@ Write-up
 
 **Description**: The login credentials for a development tester account were left for anyone to find in the HTML of the login page.
 
-Other than the exposed credentials, the application relies on information stored in a browser cookie to determine the user's permissions. Since users can edit cookies, this means they could potentially grant themselves admin privileges.
+Other than the exposed credentials, the application relies on information stored in a browser cookie to determine the user's permissions. Since users can edit cookies, this means they can grant themselves admin privileges.
 
 **How did you identify it?**: Navigating to the given address brought me to a page prompting me to *login*, which contained a link directing me to the **Das Blog Login Page**.
 
@@ -71,11 +71,10 @@ However, since the server trusts the value stored in the browser cookie, changin
 
 ### 5. Countermeasures
 
-**Name and briefly describe one Countermeasure**: Have the server check authorization using trusted information stored on its end.
+**Name and briefly describe one Countermeasure**: Have the server check authorization using trusted information stored on its end. Also, probably removing the login credentials for the development testers would be wise...
 
 **How would it affect your exploit?**: Modifying `permissions=user` to `permissions=admin` would no longer grant admin privileges since the server would find a mismatch in the trusted information it has.
-
-Also, probably removing the login credentials for the development testers would be wise... 
+ 
 
 
 ### 6. Comments
