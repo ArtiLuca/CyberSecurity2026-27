@@ -82,5 +82,4 @@ The setup used in this exercise (and all others in this set) uses this same rout
 
 This reminded me of the **JWT exploit** we had seen in the CH06, where we "tricked" the JSON authorisation mechanism into granting administrative privileges. 
 
-**Note for me**: I noticed while running in the same instance of Chrome in a new tab, the cookie from the earlier challenge was still showing, which initially threw me off.  
-Opening a guest tab resolved this issue, but I can probably *flush* cookies or something. Will have to check later on...
+**Note for me**: I noticed while running in the same instance of Chrome in a new tab, the cookie from the earlier challenge was still showing, which initially threw me off. Opening a guest tab resolved this issue, but I can probably *flush* cookies or something. Will have to check later on...
