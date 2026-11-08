@@ -36,7 +36,7 @@ Write-up
 **Name**: HTTP Cookie and Response Header Inspection with Base64 Decoding
 
 **Description**:  
-The address `http://127.0.0.1:8092/` shows a friendly looking mouse and a platter of cookies, which made me think of inspecting *Developer Tools -> Application -> Cookies*.
+The address `http://127.0.0.1:8092/` shows a friendly-looking mouse and a platter of cookies, which made me think of inspecting *Developer Tools -> Application -> Cookies*.
 
 There I found a cookie named `flag` containing a *Base64*-encoded value:
 
