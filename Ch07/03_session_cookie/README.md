@@ -25,11 +25,9 @@ Write-up
 
 **Name**: Granting Admin Privileges by Editing a Cookie
 
-**Description**:  
-Administrative privileges can be given to the user by manipulating information stored in a browser cookie. 
+**Description**: Administrative privileges can be given to the user by manipulating information stored in a browser cookie. 
 
-**How did you identify it?**:  
-The address shows a welcome message for the user Alice and states that only **admins** are allowed.  
+**How did you identify it?**: The address shows a welcome message for the user Alice and states that only **admins** are allowed.  
 I decided to inspect *Developer Tools -> Application -> Cookies* where I found a cookie named `user_token` with a *Base64*-encoded value:
 
 `eyJ1c2VyIjogIkFsaWNlIiwgImFkbWluIjogZmFsc2V9`.
