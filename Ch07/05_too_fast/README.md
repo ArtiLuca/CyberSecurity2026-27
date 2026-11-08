@@ -91,7 +91,7 @@ I tried one last time and confirmed that the script was the culprit, as now the 
     SPRITZ:{fas_10_your_seatbelt}<br>
     // more latin
     Lorem ... aliquip.
-    </p>
+</p>
 ```
 
 I also thought about directly editing the HTML script and the 250ms value, but I did not test this as I had already recovered the flag:
