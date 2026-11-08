@@ -31,8 +31,7 @@ Write-up
 
 ### 3. Weakness
 
-**Description**:  
-The server relies on the browser cookie for authorisation, instead of relying on trusted information stored on its end.  
+**Description**: The server relies on the browser cookie for authorisation, instead of relying on trusted information stored on its end.  
 Since users can edit cookies, blindly trusting the privileges/permissions within them allows anyone to access the page with admin privileges.
 
 Also, the *HTML body* in the *Response header* contained login credentials accessible to anyone inspecting the code.
@@ -49,11 +48,9 @@ Also, the *HTML body* in the *Response header* contained login credentials acces
 
 ### 5. Countermeasures
 
-**Name and briefly describe one Countermeasure**:  
-Having the server check authorization using trusted information stored on its end.
+**Name and briefly describe one Countermeasure**: Have the server check authorization using trusted information stored on its end.
 
-**How would it affect your exploit?**:  
-Modifying `permissions=user` to `permissions=admin` would no longer grant admin privileges since the server would find a mismatch in the trusted information it has.
+**How would it affect your exploit?**: Modifying `permissions=user` to `permissions=admin` would no longer grant admin privileges since the server would find a mismatch in the trusted information it has.
 
 Also, probably removing the login credentials for the development testers would be wise... 
 
