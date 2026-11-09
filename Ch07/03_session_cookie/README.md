@@ -1,6 +1,8 @@
-# Write-up Session Cookie
+Write-up Session Cookie
+=============================
 
-## Organisational
+Organisational
+--------------
 
 **Name**: `Luca Artinian`  
 **Student ID**: `2052772`  
@@ -8,7 +10,9 @@
 
 **Permission granted**: `Yes`
 
-## Write-up
+
+Write-up
+--------
 
 ### 1. Flag
 
@@ -20,43 +24,39 @@
 
 **Description**: Users can gain admin privileges by modifying the information stored in the browser's `user_token` cookie.
 
-**How did you identify it?**:
-
-The webpage welcomed Alice but stated that only admins were allowed. Inspecting *Developer Tools -> Network -> Request Headers*, I found:
+**How did you identify it?**: The webpage welcomed Alice but stated that only admins were allowed. Inspecting *Developer Tools -> Network -> Request Headers*, I found a cookie containing the following **user token**:
 
 ```text
 user_token=eyJ1c2VyIjogIkFsaWNlIiwgImFkbWluIjogZmFsc2V9
 ```
 
-Decoding this Base64 value in the shell revealed:
+Decoding this *Base64* value in the shell with `echo eyJ1c2VyIjogIkFsaWNlIiwgImFkbWluIjogZmFsc2V9 | base64 -d` revealed the following:
 
 ```json
 {"user": "Alice", "admin": false}
 ```
 
+
 ### 3. Weakness
 
 **Description**: The server blindly trusts the `admin` value stored in the browser cookie, without verifying that it hasn't been modified.
+
 
 ### 4. Exploit
 
 **Name**: Cookie Modification
 
-**Description**:
-
-This reminded me of the JWT exercise from CH06. Since users can edit cookies, I tried changing the JSON to:
+**Description**: This reminded me of the JWT exercise from CH06. Since users can edit cookies, I tried changing the JSON to:
 
 ```json
 {"user": "Alice", "admin": true}
 ```
 
-I encoded it back into Base64 using CyberChef:
+I encoded it back into *Base64* in the shell with `echo -n '{"user": "Alice", "admin": true}' | base64` giving me the newly encoded *Base64* value: 
 
-```text
-eyJ1c2VyIjogIkFsaWNlIiwgImFkbWluIjogdHJ1ZX0=
-```
+`eyJ1c2VyIjogIkFsaWNlIiwgImFkbWluIjogdHJ1ZX0=`
 
-I then went to *Application -> Cookies*, replaced the original `user_token` value, saved it and reloaded the page.
+I then went to *Application -> Cookies*, replaced the original **user token** value, saved it and reloaded the page.
 
 This displayed:
 
@@ -65,15 +65,15 @@ Welcome to the admin panel.
 Here is SPRITZ:{cookies_are_untrusted_user_inputs}
 ```
 
-**How does it work? (Cause/Effect)**:
+**How does it work? (Cause/Effect)**: The server accepted the modified `admin` field as if it were trustworthy, granting administrative access to Alice.
 
-The server accepted the modified `admin` field as if it were trustworthy, granting administrative access to Alice.
 
 ### 5. Countermeasures
 
 **Name and briefly describe one Countermeasure**: Have the server determine privileges using trusted server-side information instead of trusting the cookie.
 
 **How would it affect your exploit?**: Changing `admin` to `true` would no longer grant admin access.
+
 
 ### 6. Comments
 
