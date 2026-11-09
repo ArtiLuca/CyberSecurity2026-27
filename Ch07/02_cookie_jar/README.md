@@ -1,65 +1,60 @@
-Write-up Cookie Jar
-=============================
+# Write-up Cookie Jar
 
-Organisational 
---------------
-
+## Organisational
 
 **Name**: `Luca Artinian`  
 **Student ID**: `2052772`  
 **Exercise**: `02_cookie_jar`
 
-Do we have permission to share and discuss (an anonymized version of) your write-up? (Yes/No)  
 **Permission granted**: `Yes`
 
-
-Write-up
---------
+## Write-up
 
 ### 1. Flag
 
 **Flag**: `SPRITZ:{A_group_of_rats_is_called_a_mischief}`
 
-
 ### 2. Vulnerability
 
 -/-
-
 
 ### 3. Weakness
 
 -/-
 
-
 ### 4. Exploit
 
-**Name**: HTTP Cookie and Response Header Inspection with Base64 Decoding
+**Name**: Cookie and HTTP Header Inspection with Base64 Decoding
 
-**Description**: The address `http://127.0.0.1:8092/` shows a friendly-looking mouse and a platter of cookies, which made me think of inspecting *Developer Tools -> Application -> Cookies*.
+**Description**:
 
-There I found a cookie named `flag` containing a *Base64*-encoded value:
+The webpage at `http://127.0.0.1:8092/` shows a mouse and a platter of cookies (I'm hungry now). This made me inspect *Developer Tools -> Application -> Cookies*, where I found:
 
-`VGhlIGZsYWcgaXMgaW4gYW5vdGhlciBjYXN0bGUuIC0tPiBodHRwOi8vMTI3LjAuMC4xOjgwOTIvZ2l2ZV9tZV90aGF0X2Nvb2tpZQ==`
+```text
+flag=VGhlIGZsYWcgaXMgaW4gYW5vdGhlciBjYXN0bGUuIC0tPiBodHRwOi8vMTI3LjAuMC4xOjgwOTIvZ2l2ZV9tZV90aGF0X2Nvb2tpZQ==
+```
 
-I decoded it directly in the shell using the command:  
-`echo VGhlIGZsYWcgaXMgaW4gYW5vdGhlciBjYXN0bGUuIC0tPiBodHRwOi8vMTI3LjAuMC4xOjgwOTIvZ2l2ZV9tZV90aGF0X2Nvb2tpZQ== | base64 -d`,  
-which revealed the message `The flag is in another castle. --> http://127.0.0.1:8092/give_me_that_cookie.`
+Decoding the value with `base64 -d` in the shell revealed:
 
-Visiting the new address displays a hint about inspecting HTTP headers, so I did this by going into *Developer Tools -> Network*.  
-I found a response header named `flag` containing another *Base64*-encoded value:
+```text
+The flag is in another castle. --> http://127.0.0.1:8092/give_me_that_cookie
+```
 
-`U1BSSVRaOntBX2dyb3VwX29mX3JhdHNfaXNfY2FsbGVkX2FfbWlzY2hpZWZ9`
+I visited this address and inspected *Network -> Response Headers*, finding another encoded value in the `Flag` header:
 
-Decoding this in the shell with `echo U1BSSVRaOntBX2dyb3VwX29mX3JhdHNfaXNfY2FsbGVkX2FfbWlzY2hpZWZ9 | base64 -d` produces the flag.
+```text
+U1BSSVRaOntBX2dyb3VwX29mX3JhdHNfaXNfY2FsbGVkX2FfbWlzY2hpZWZ9
+```
 
-**How does it work? (Cause/Effect)**: The first *Base64*-encoded value stored in the browser cookie pointed to another *castle* (address). Visiting this second address caused the server to return an **HTTP response** containing a field named `flag` with another encoded value.
+Decoding this second value using `base64 -d` revealed the flag.
 
-Since *Base64* is merely an **encoding** and not **encryption**, both values can be decoded by anyone.
+**How does it work? (Cause/Effect)**:
+
+The first encoded value pointed to another address, which returned a second encoded value containing the flag. Since Base64 is encoding, not encryption, both could be decoded directly.
 
 ### 5. Countermeasures
 
 -/-
-
 
 ### 6. Comments
 
