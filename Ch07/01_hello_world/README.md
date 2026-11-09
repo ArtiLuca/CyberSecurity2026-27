@@ -1,6 +1,8 @@
-# Write-up Hello World
+Write-up Hello World
+=============================
 
-## Organisational
+Organisational
+--------------
 
 **Name**: `Luca Artinian`  
 **Student ID**: `2052772`  
@@ -8,11 +10,30 @@
 
 **Permission granted**: `Yes`
 
-## Write-up
+Write-up
+--------
 
 ### 1. Flag
 
 **Flag**: `SPRITZ{that_was_way_too_easy_for_me}`
+
+### 2. Vulnerability
+
+-/-
+
+### 3. Weakness
+
+-/-
+
+### 4. Exploit
+
+-/-
+
+### 5. Countermeasures
+
+-/-
+
+### 6. Comments
 
 This was mostly a setup/test exercise. Following the instructions, with docker running:
 
