@@ -40,7 +40,7 @@ Decoding the value with `base64 -d` in the shell revealed:
 The flag is in another castle. --> http://127.0.0.1:8092/give_me_that_cookie
 ```
 
-I visited this address and inspected *Network -> Response Headers*, finding another encoded value in the `Flag` header:
+I visited this address and inspected *Network -> Response Headers*, finding another encoded value under the field *Flag*:
 
 ```text
 U1BSSVRaOntBX2dyb3VwX29mX3JhdHNfaXNfY2FsbGVkX2FfbWlzY2hpZWZ9
