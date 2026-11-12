@@ -1,6 +1,0 @@
-After a cyber attack you are supposed to analyze the network traffic.
-Somebody managed to access our password protected server.
-
-Find out when and who (IP address of the potential attacker).
-
-Hint: The flag is the password tha the attacker used. The flag is in a different format "bashNinja"

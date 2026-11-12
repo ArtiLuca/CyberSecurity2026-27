@@ -1,3 +1,0 @@
-No flag. Just to get you familiar with wireshark and potetially start your career as investigative network forensics expert.
-
-This is a lunch order. What was ordered?
