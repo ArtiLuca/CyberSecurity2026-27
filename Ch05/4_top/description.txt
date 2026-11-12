@@ -1,6 +1,0 @@
-Kerckhoffs's principle states that the security of a crypto system sould depend on the secrecy of the key, not the secrecy of the algorithm.
-
-You can inspect my super secure algorithm all you want, you will never decipher my secrect.
-
-Note: This comes from a real CTF and the flag has a different format. Ends with "who cares" or somethig like that 🙄
-Try to not use ay hints. Start by enumerating what you know, then what you do not know, and then think about how to obtain the missing pieces of information.
