@@ -1,0 +1,3 @@
+We need to produce the exact same random numbers...
+
+... and then perform the inverse operation to decrypt.

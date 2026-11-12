@@ -1,0 +1,4 @@
+JWTs are kind of complex to get right. And truth be told, they were not designed for "normal"-sized companies.
+Generally speaking, they consist of a header, a body containing all the data, and a signature. When you sign in, the login server tells the JWT generator to generate and sign a JWT. In preparation of next week, maybe you have an idea to exploit this. 
+
+https://web.cryptohack.org/json-in-json/

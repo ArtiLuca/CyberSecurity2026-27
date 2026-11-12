@@ -1,0 +1,2 @@
+Hint 1
+You know how the flags look like... right? You could search everything manually, but you could let the computer do the work for you.

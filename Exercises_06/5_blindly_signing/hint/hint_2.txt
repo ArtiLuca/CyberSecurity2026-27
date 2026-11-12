@@ -1,0 +1,4 @@
+First, try to construct a JSON object.
+Then try to get that JSON object signed.
+
+Technically it is a dictioary and keys must be unique. But what happens if they are not?

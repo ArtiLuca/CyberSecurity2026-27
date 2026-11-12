@@ -1,0 +1,2 @@
+Hint 2
+Seriously, just run the script: python flag_generator.py

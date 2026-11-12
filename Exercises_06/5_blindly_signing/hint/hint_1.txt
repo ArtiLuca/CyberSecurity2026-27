@@ -1,0 +1,1 @@
+Hint: It's a signing oracle, you can get it to snigh almost anythhing you want... Try and see what you can get signed.
