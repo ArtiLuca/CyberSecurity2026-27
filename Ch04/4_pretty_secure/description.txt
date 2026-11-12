@@ -1,1 +1,0 @@
-When you are asked for a password, search for the cipher's original name.
