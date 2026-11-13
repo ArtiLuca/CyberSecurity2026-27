@@ -36,7 +36,7 @@ Write-up
 
 **Description**: Navigating to the given address shows the text **Click to get your flag!** and a *Get flag* button. However, hovering over the button shades it out and displays the text *Too slow*.
 
-Inspecting the page's source code with *CTRL+U* I found the following JavaScript function:
+Inspecting the page's source code with *CTRL+U*, I found the following JavaScript function:
 
 ```js
 // The button is shy: as soon as you approach it (mouse or keyboard), it gives up.
@@ -54,7 +54,7 @@ btn.addEventListener("click", function () {
     });
 ```
 
-I then realized that this is what is called after the button is supposedely clicked, so I can skip the button entirely by simply calling it directly from the *Console*.
+I then realized that this is what is called after the button is supposedly clicked, so I can skip the button entirely by simply calling it directly from the *Console*.
 
 **How does it work? (Cause/Effect)**: The `shy()` function disables the button when approached, but the `claim()` function can still be called directly from *Developer Tools -> Console*. Calling `claim(String.fromCharCode(68, 65, 74, 69))` bypassed the button entirely and revealed the flag.
 
@@ -69,5 +69,5 @@ Interestingly, the *ASCII character codes* correspond to `DAJE`, so I could have
 
 ***Note***: I noticed the professor uses Firefox in his slides, so I decided to try it out for this challenge, also because it seems to have some features not immediately apparent in Chrome. For example, the ability to enable/disable a specific event using *Inspector*, which proved to be very useful for this particular exercise.
 
-Maybe Chrome has a way to do this via *Event Listeners* but I have not verified.
+Maybe Chrome has a way to do this via *Event Listeners*, but I have not verified.
 
