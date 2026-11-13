@@ -75,11 +75,11 @@ I opened *Developer Tools -> Console* and entered `get_flag()`, which displayed 
 
 ### 6. Comments
 
-Initially I thought about directly editing the HTML, but the changes would not persist when relading the pages. Then I thought about the Lecture slides and how we can call functions (defined by us or already defined) directly in the *Console*. Before the sudden *aha* moment of the *Console* I had thought about adding a button in the HTML code myself.
+Initially, I thought about directly editing the HTML, but the changes would not persist when reloading the pages. Then I thought about the Lecture slides and how we can call functions (defined by us or already defined) directly in the *Console*. Before the sudden *aha* moment of the *Console*, I had thought about adding a button in the HTML code myself.
 
-Looking back at the slides I found that I can create a button by first adding it to the HTML body, to then connect (*hook up*) inside the existing script (like the TODO). 
+Looking back at the slides, I found that I can create a button by first adding it to the HTML body, and then connecting (*hooking up*) it inside the existing script (like the TODO). 
 
-For example, modifying the existing *HTML body* like below, where I only show the relevant changes:
+For example, modifying the existing *HTML body* as shown below, where I only show the relevant changes:
 
 ```html
 <body>  
@@ -100,7 +100,7 @@ For example, modifying the existing *HTML body* like below, where I only show th
 </body>
 ```
 
-However, this was only useful my own review. The easiest way is to simply call `get_flag()` directly in the console. 
+However, this was only useful for my own review. The easiest way is to simply call `get_flag()` directly in the console. 
 
 
 
