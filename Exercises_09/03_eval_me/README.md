@@ -29,9 +29,9 @@ Write-up
 
 **How did you identify it?**: Navigating to the address `http://127.0.0.1:8099/` shows **QuickCalc**, an expression evaluator.
 
-Inspecting the *Network* I found a *GET* request and within its *response headers* found **PHP/8.2.35** and **Apache/2.4.69 (Debian)**, hinting at *PHP* and *Linux* being used for the evaluation of the expressions. 
+Inspecting the *Network*, I found a *GET* request and, within its *response headers*, found **PHP/8.2.35** and **Apache/2.4.69 (Debian)**, hinting at *PHP* and *Linux* being used for the evaluation of the expressions. 
 
-I then tried experimenting with a different expression `; ls -alh`, which showed the following error message as the result:
+I then tried experimenting with a different expression, `; ls -alh`, which showed the following error message as the result:
 
 ```text
  Parse error: syntax error, unexpected token ";" in /var/www/html/index.php(21) : eval()'d code on line 1
@@ -76,4 +76,4 @@ This confirmed that `eval()` was processing the string passed as input, and also
 
 ***Note2***: I only noticed later on that I could have found the flag at the very beginning after confirming that *PHP* was being used. When I used `phpinfo()`, this showed information on the application, including the actual flag, in the section *ENVIRONMENT* under the field *FLAG* as an *environment variable*.
 
-***Note3***: The `grep` result also revealed a "joke" showing an array with a list of "censored" words (`ls`, `flag`, `password`, etc...), which explains why initially using `ls` as a plain string instead of `system('ls')` showed the error *No flag. I can't help you, sorry.*
+***Note3***: The `grep` result also revealed a "joke" showing an array with a list of "censored" words (`ls`, `flag`, `password`, etc.), which explains why initially using `ls` as a plain string instead of `system('ls')` showed the error *No flag. I can't help you, sorry.*
