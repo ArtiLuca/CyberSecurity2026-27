@@ -35,7 +35,7 @@ Set-Cookie: auth_hash=0e462097431906509019562988736854; path=/
 
 ``` 
 
-This confirmed the use of *PHP* (along with the version) and also showed a cookie with a *password hash string* that aligns with the format of a *magic hash*. Both of these hinted at a **type-juggling** as the likely underlying vulnerability, which I then confirmed in the exploit section.
+This confirmed the use of *PHP* (along with the version) and also showed a cookie with a *password hash string* that aligns with the format of a *magic hash*. Both of these hinted at **type juggling** as the likely underlying vulnerability, which I then confirmed in the exploit section.
 
 
 ### 3. Weakness
