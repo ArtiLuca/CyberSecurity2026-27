@@ -31,7 +31,7 @@ These expressions can potentially access *Python* objects and methods, allowing 
 
 **How did you identify it?**: When running the Docker container, the terminal identified *Flask*, while the HTTP response header showed *Server: Werkzeug/3.1.9 Python/3.11.18*. Since *Flask* commonly uses *Jinja2*, I investigated possible *template injection* vulnerabilities.
 
-The webpage accepted a name through the `?name=` parameter. While `?name=Luca` displayed **Hello, Luca!**, supplying `?name={{7*7}}` produced **Hello, 49!**. This confirmed that the server was evaluating user-controlled *Jinja2* expressions instead of treating them as ordinary text.
+The webpage displays the text **Hello, stranger!** and accepts a name through the `?name=` parameter. While `?name=Luca` displayed **Hello, Luca!**, supplying `?name={{7*7}}` produced **Hello, 49!**. This confirmed that the server was evaluating user-controlled *Jinja2* expressions instead of treating them as ordinary text.
 
 
 ### 3. Weakness
