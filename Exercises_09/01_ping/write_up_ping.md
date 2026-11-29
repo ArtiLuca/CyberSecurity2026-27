@@ -28,7 +28,7 @@ Write-up
 
 **Description**: The application allows users to input additional shell commands through the *IP address* input field.
 
-**How did you identify it?**: Inspecting the *Network* I found a *GET* request and noticed in the *Response header* that the server used *Apache/2.4.69 (Debian)*, which hinted at Linux. After seeing this, I tried appending shell commands in the input field and noticed that the appended shell commands were being executed in addition to the `ping` command, confirming the use of Debian/Linux on the server-side.
+**How did you identify it?**: Inspecting the *Network* I found a *GET* request and noticed in the *Response header* that the server used *Apache/2.4.69 (Debian)*, which hinted at Linux. After seeing this, I tried appending shell commands in the input field and noticed that the appended shell commands were being executed in addition to the `ping` command, confirming the use of Debian/Linux on the server side.
 
 
 ### 3. Weakness
@@ -65,7 +65,7 @@ By appending special characters such as `;` I can have the server execute additi
 
 ### 6. Comments
 
-***Note1***: Interestingly, I had checked the current directory's files using the command `127.0.0.1 ; ls`. This showed two files, one named `hint.tex`, that I read using `127.0.0.1 ; cat hint.tex` which printed the following message:
+***Note1***: Interestingly, I had checked the current directory's files using the command `127.0.0.1 ; ls`. This showed two files, one named `hint.tex`, which I read using `127.0.0.1 ; cat hint.tex` which printed the following message:
 
 ```text
 You are on the right path -- keep searching!
