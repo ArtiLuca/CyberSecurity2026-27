@@ -69,7 +69,7 @@ By first executing `ls /`, I was able to list the files in the root directory, t
 
 **Name and briefly describe one Countermeasure**: Separate user input from template code. Instead of concatenating the URL's `name` parameter directly into a *Jinja2* template string, pass it as a variable to an existing template. This ensures that user input is treated as data rather than as an expression to evaluate.
 
-**How would it affect your exploit?**: The injected `{{ ... }}` expression would be displayed as ordinary text instead of being executed by *Jinja2*. This means attackers could no longer access *Python* objects, execute shell commands or read `/flag.txt` through the `name` parameter.
+**How would it affect your exploit?**: The injected `{{ ... }}` expression would be displayed as ordinary text instead of being executed by *Jinja2*. This means attackers could no longer access *Python* objects, execute shell commands, or read `/flag.txt` through the `name` parameter.
 
 
 ### 6. Comments
