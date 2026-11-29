@@ -42,7 +42,7 @@ cat
 The domestic cat (Felis catus) is a small, typically furry, carnivorous mammal. Cats are known for purring, napping 16 hours a day, and ignoring you on command.
 ```
 
-In particular, the initial *cat* seemed to be the name of the file, since navigating for example to the endpoint `?file=/////` would show the `/////` as the title but with no text below it. This suggested that the parameter might be used to locate files on the server, although the displayed title alone did not prove that a file was actually read.
+In particular, the initial *cat* seemed to be the name of the file, since navigating, for example, to the endpoint `?file=/////` would show the `/////` as the title but with no text below it. This suggested that the parameter might be used to locate files on the server, although the displayed title alone did not prove that a file was actually read.
 
 
 ### 3. Weakness
@@ -66,7 +66,7 @@ The webpage shows a **Pet Wiki** with four examples given. After realising how t
 👀 No flag file here — but good instinct, you're on the right track. The flag is hiding in plain sight on this very page.
 ```
 
-Inspecting the source code with *CTRL+U* did not reveal much, however, I then remembered that *PHP* was being used by the server in the backend. I decided to try and read the file `index.php` to see if anything was actually "hidden in plain site".
+Inspecting the source code with *CTRL+U* did not reveal much; however, I then remembered that *PHP* was being used by the server in the backend. I decided to try and read the file `index.php` to see if anything was actually "hidden in plain sight".
 
 **How does it work? (Cause/Effect)**: Normally, requesting `/index.php` causes the server to execute the *PHP* code and return the generated HTML. However, the application's `?file=` parameter uses `file_get_contents()` to read the specified file as text rather than execute it. Therefore, requesting `?file=index.php` revealed the *PHP source code*, including the comment containing the flag.
 
