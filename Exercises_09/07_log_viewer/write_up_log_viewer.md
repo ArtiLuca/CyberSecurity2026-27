@@ -34,11 +34,10 @@ Write-up
 🚧 index.php lives outside the logs/ folder, so you can't reach it from here. But why stop at logs/? Keep climbing with ../ ⛑
 ```  
 
-Following the hint, I climbed out of the current directory (`logs/`) by changing the endpoint to `../index.php`. This showed me the *PHP source code*, as well as confirmation on the path traversal vulnerability.  
+Following the hint, I climbed out of the current directory (`logs/`) by changing the endpoint to `../index.php`. This showed me the *PHP source code*, as well as confirmation of the path traversal vulnerability.  
 
 
 ### 3. Weakness
-Describe the underlying weakness, i.e., why the vulerability exists.
 
 **Description**: The server concatenates the user-controlled `file` parameter onto the `logs/` directory and reads the resulting path using *PHP's* `file_get_contents()`, without validating if the requested filename is within the application's intended scope. This allows users to use `../` to access files outside of `logs/`.
 
@@ -50,13 +49,13 @@ Describe the underlying weakness, i.e., why the vulerability exists.
 **Description**: Navigating to `http://127.0.0.1:8108/` shows a **Log Viewer** along three example logs. After identifying *PHP* as the backend language and successfully accessing the *PHP source code*, I found the following hint:
 
 ```php
-<?php // SOLUTION: the ?file= parameter is concatenated onto "logs/" and read with no path check -> path traversal. Climb out of logs/ to a world-readable system file: ?file=../../../../../../etc/passwd . The flag is planted there as a fake account.
+<?php // SOLUTION: the ?file= parameter is concatenated onto "logs/" and read with no path check -> path traversal. Climb out of logs/ to a world-readable system file: ?file=../../../../../../etc/passwd. The flag is planted there as a fake account.
 $logs = array('access.log', 'error.log', 'app.log');
 $file = isset($_GET['file']) ? $_GET['file'] : '';
 ?>
 ```
 
-**How does it work? (Cause/Effect)**: Using `?file=../index.php` leads to *PHP* constructing `logs/../index.php`, which is then resolved by the filesystem to `index.php`. In other words, using `../` allowed me to move to the parent directory of `logs/` allowing me to read `index.php`. 
+**How does it work? (Cause/Effect)**: Using `?file=../index.php` leads to *PHP* constructing `logs/../index.php`, which is then resolved by the filesystem to `index.php`. In other words, using `../` allowed me to move to the parent directory of `logs/`, allowing me to read `index.php`. 
 
 The *PHP source code* confirmed the vulnerability and suggested repeating `../` to reach `/etc/passwd`.
 
@@ -64,7 +63,6 @@ Navigating to the address `http://127.0.0.1:8108/?file=../../../../../../etc/pas
 
 
 ### 5. Countermeasures
-Name one possible counter measure and briefly describe how it works and how it would affect your exploit.
 
 **Name and briefly describe one Countermeasure**: Use an allowlist of permitted filenames. The `file` parameter should only accept the predefined log files (`access.log, error.log, app.log`), mapped to their corresponding files within the `logs/` directory.
 
