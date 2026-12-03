@@ -31,13 +31,13 @@ Write-up
 
 Since I need to login as admin without the password, I tested various usernames as input. Most of them gave me the *Invalid credentials* error. 
 
-As another test, I tried using as input characters that might interfere with the *SQL query* constructed by the server. In particular, entering `'` as the username showed me the following error: 
+As another test, I tried using input characters that might interfere with the *SQL query* constructed by the server. In particular, entering `'` as the username showed me the following error: 
 
 ```text
 SQL error: unrecognized token: "''' AND password=''"
 ```
 
-After seeing this, I assumed that *SQL* was being used in the login process. Researching online I found that this error is common in *SQLite* when a single quote (`'`) breaks out of a string literal, however I could not independently confirm which database engine the application was using, so *SQLite* was just a hypothesis.
+After seeing this, I assumed that *SQL* was being used in the login process. Researching online, I found that this error is common in *SQLite* when a single quote (`'`) breaks out of a string literal; however, I could not independently confirm which database engine the application was using, so *SQLite* was just a hypothesis.
 
 
 ### 3. Weakness
@@ -51,7 +51,7 @@ This means that special characters such as `'` or `--` supplied by the user can 
 
 **Name**: Comment-Based SQL Injection: Aunthetication Bypass
 
-**Description**: After seeing the *SQL syntax error* from section 2, I immagined that the authentication process on the server's backend probably constructed an *SQL query* resembling the examples seed in the lecture slides:
+**Description**: After seeing the *SQL syntax error* from section 2, I imagined that the authentication process on the server's backend probably constructed an *SQL query* resembling the examples shown in the lecture slides:
 
 ```sql
 SELECT * FROM users WHERE username = '$username' AND password = '$password';
@@ -69,13 +69,13 @@ This strongly suggested that user input was affecting *SQL syntax*, since the ex
 SELECT * FROM users WHERE username = 'admin'' AND password = '';
 ```
 
-Since the challenge stated to login as admin **without** knowing the password, I tried using the *SQL comment introducer* `--` to *comment-out* (forcefully ignore) the password related part. Using `admin' --` as the username worked and revealed the flag:
+Since the challenge stated to login as admin **without** knowing the password, I tried using the *SQL comment introducer* `--` to *comment out* (forcefully ignore) the password-related part. Using `admin' --` as the username worked and revealed the flag:
 
 ```text
 Logged in as admin. Flag: SPRITZ{or_1_equals_1_still_works}
 ``` 
 
-**How does it work? (Cause/Effect)**: The single quotation mark after `admin` closes the SQL string literal containing the username. The `--` sequence then introduces an SQL comment, causing the remainder of that line tobe ignored.
+**How does it work? (Cause/Effect)**: The single quotation mark after `admin` closes the SQL string literal containing the username. The `--` sequence then introduces an SQL comment, causing the remainder of that line to be ignored.
 
 Under the hypothesis that the application constructs the query using string concatenation, the resulting SQL might resemble:
 
@@ -94,7 +94,7 @@ Since the password condition is now ignored, the database can return the adminis
 
 ### 5. Countermeasures
 
-**Name and briefly describe one Countermeasure**: A potential countermeasure could be having the application separate the user-supplied values from the actual SQL structure. As seen in the slides, using prepared statements with bound parameters, for example such as:
+**Name and briefly describe one Countermeasure**: A potential countermeasure could be having the application separate the user-supplied values from the actual SQL structure. As seen in the slides, using prepared statements with bound parameters, for example:
 
 ```sql
 SELECT * FROM users
