@@ -25,9 +25,9 @@ Write-up
 
 **Name**: Cross-site Scripting (Reflected XSS)
 
-**Description**: Navigating to the address `http://127.0.0.1:8102/` shows a form **Greeting of the day** and asks me to input my name as user input, so that it can greet me. This user input is then submitted through the `name` URL parameter and **reflected** (returned) directly back to me (the user) in the webpage. 
+**Description**: Navigating to the address `http://127.0.0.1:8102/` shows a form **Greeting of the day** and asks me to input my name as user input, so that it can greet me. This user input is then submitted through the `name` URL parameter and **reflected** (returned) directly back to me (the user) on the webpage. 
 
-**How did you identify it?**: The exercise' name `hello_reflected`, as well as the text on the webpage, made me think of the *Reflected XSS* vulnerabilities we saw in the slides. 
+**How did you identify it?**: The exercise's name, `hello_reflected`, as well as the text on the webpage, made me think of the *Reflected XSS* vulnerabilities we saw in the slides. 
 
 Inspecting the source code with *CTRL+U* I found the following:
 
@@ -52,11 +52,11 @@ This suggested that the reflected input could potentially be used to inject actu
 
 **Name**: Reflected Cross-Site Scripting (XSS)
 
-**Description**: I tested my theory on *Reflected XSS* by passing as input something that could be interpreted as code by the web browser. I tested this using as input one of the examples seen in class: `<script>alert(1)</script>`. 
+**Description**: I tested my theory on *Reflected XSS* by passing as input something that could be interpreted as code by the web browser. I tested this using one of the examples seen in class: `<script>alert(1)</script>`. 
 
 Navigating to `http://127.0.0.1:8102/?name=<script>alert(1)</script>` opened a *JavaScript* alert dialog. The webpage also displayed the text *Nice, your script runs in this page! Flag:* followed by the flag. 
 
-**How does it work? (Cause/Effect)**: The application insers the user-controlled input into the *HTML response* without properly escaping special characters. When the browser sees the injected `<script>` tag, it interprets it as actual HTML and executes the *JavaScript* code inside it.
+**How does it work? (Cause/Effect)**: The application inserts the user-controlled input into the *HTML response* without properly escaping special characters. When the browser sees the injected `<script>` tag, it interprets it as actual HTML and executes the *JavaScript* code inside it.
 
 In this case, the browser executed `alert(1)`, opening an alert dialog. The application also displayed the flag, confirming the exploit for the *Reflected XSS* vulnerability.
 
@@ -64,10 +64,10 @@ In this case, the browser executed `alert(1)`, opening an alert dialog. The appl
 
 **Name and briefly describe one Countermeasure**: Use HTML output encoding to escape special characters in user-controlled input before including it in the webpage. This ensures that HTML tags supplied by the user are displayed as ordinary text rather than being interpreted by the browser.
 
-**How would it affect your exploit?**: The injected `<script>alert(1)</script>` would be displayed as text instead of being interpreted as *JavaScript* code, preventing the browser from executing the injected script, and therefore also preventing the *Reflected XSS* exploit.
+**How would it affect your exploit?**: The injected `<script>alert(1)</script>` would be displayed as text instead of being interpreted as *JavaScript* code, preventing the browser from executing the injected script and therefore also preventing the *Reflected XSS* exploit.
 
 
 ### 6. Comments
 
-Interestingly, after revealing the flag I also found it in a cookie when inspecting the *Storage* tab.
+Interestingly, after revealing the flag, I also found it in a cookie when inspecting the *Storage* tab.
 
