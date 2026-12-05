@@ -48,7 +48,8 @@ Inspecting the source code with *CTRL+U* displayed the following in the `<body>`
 ```
 
 As a first test, I used the placeholder value `alice`. The search brought me to `http://127.0.0.1:8105/?q=alice` and displayed a table with two columns, showing `alice` under **Username**, and `Loves hiking and photography.` as her **Bio**.  
-I then tested single-character inputs, such as `a`, `b`, `c`, etc. These showed me two other usernames, `bob` and `carol`, and the search query seems to be based on partial matching. For example, using `b` only showed `bob`, while using `c` showed both `alice` and `carol` since both usernames contain it.  
+I then tested single-character inputs, such as `a`, `b`, `c`, etc. These showed me two other usernames, `bob` and `carol`, and the search query seems to be based on partial matching. For example, using `b` only showed `bob`, while using `c` showed both `alice` and `carol` since both usernames contain it. 
+
 I then tested various special character combinations to try and purposely cause errors, to better understand the underlying mechanism. 
 
 When using `'` as input, I got the following error: *SQL error: unrecognized token: "'"*.  
