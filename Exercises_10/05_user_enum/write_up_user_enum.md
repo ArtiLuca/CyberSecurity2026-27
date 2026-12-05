@@ -52,7 +52,8 @@ I then tested single-character inputs, such as `a`, `b`, `c`, etc. These showed 
 
 I then tested various special character combinations to try and purposely cause errors, to better understand the underlying mechanism.  
 When using `'` as input, I got the following error: *SQL error: unrecognized token: "'"*.  
-Using `''` as input shows *No members matched.*, while using `' '` as input shows the error *SQL error: near "'%'": syntax error*.  
+Using `''` as input shows *No members matched.*, while using `' '` as input shows the error *SQL error: near "'%'": syntax error*. 
+
 Seeing this, I used `%` as input. This revealed all three usernames at once:
 
 ```text
