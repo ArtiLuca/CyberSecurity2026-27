@@ -64,7 +64,7 @@ bob       Coffee enthusiast.
 carol     Reads too many books.
 ```
 
-Interestingly, using a blank input query ` ` as well as using the comment initiator `' --` also showed the same table as above.
+Interestingly, using a blank input query as well as using the comment initiator `' --` also showed the same table as above.
 
 Seeing this, I theorized the query in the backend as being something like:
 
