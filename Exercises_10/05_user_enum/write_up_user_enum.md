@@ -47,7 +47,7 @@ Inspecting the source code with *CTRL+U* displayed the following in the `<body>`
   </form>
 ```
 
-As a first test, I used the placeholder value `alice`. The search redirected me to `http://127.0.0.1:8105/?q=alice` and displayed a table with two columns, showing `alice` under **Username**, and `alice Loves hiking and photography.` as her **Bio**.  
+As a first test, I used the placeholder value `alice`. The search brought me to `http://127.0.0.1:8105/?q=alice` and displayed a table with two columns, showing `alice` under **Username**, and `Loves hiking and photography.` as her **Bio**.  
 I then tested single-character inputs, such as `a`, `b`, `c`, etc. These showed me two other usernames, `bob` and `carol`, and the search query seems to be based on partial matching. For example, using `b` only showed `bob`, while using `c` showed both `alice` and `carol` since both usernames contain it.
 
 I then tested various special character combinations to try and purposely cause errors, to better understand the underlying mechanism.  
@@ -79,7 +79,7 @@ WHERE username LIKE '%INPUT%';
 
 ### 4. Exploit
 
-**Name**: SQL Injection: Database Enumeration & Data Extraction
+**Name**: UNION-based SQL Injection: Database Enumeration & Data Extraction
 
 **Description**: Following the challenge advice, I looked up more online about *SQL Injection*, since it seems to be the likely exploit here.  
 I found [this](https://portswigger.net/web-security/sql-injection/union-attacks) article to be very useful and learned of two ways of determining the number of columns.
@@ -99,7 +99,7 @@ bob       Coffee enthusiast.
 carol     Reads too many books.
 ```
 
-I then tried replacing each `null` with string values, using `' UNION SELECT 'test','test'--`, which displayed the text `test`, proving that the rows are capable of displaying text. Putting all of this together, I assumed the most likely exploit to be a **UNION-based SQL Injection**.
+I then tried replacing each `null` with string values, using `' UNION SELECT 'test','test'--`, which displayed the text `test`, proving that the columns are capable of displaying text. Putting all of this together, I assumed the most likely exploit to be a **UNION-based SQL Injection**.
 
 To go any further, I had to first find the names used by the table and columns. To find the table name, I used random guesses using the format `' UNION SELECT null,null FROM <...>--`, but most resulted in the error: *SQL error: no such table: <...>*. The only one that worked was `members`, which only confirmed the existence of a table named `members`.
 
@@ -131,7 +131,7 @@ This confirmed that the `members` table used column names `username` and `bio`, 
 **How does it work? (Cause/Effect)**: By providing specially constructed input, I was able to alter the behavior of the SQL query performed in the backend.  
 By using, `'` I closed the SQL string literal, allowing me to introduce the additional query `UNION SELECT` and also *filter out* any unwanted SQL syntax by using the comment initiator `--`.  
 
-After seeing that *SQLite* was likely being used, taking advantage of the table `sqlite_schema` allowed me to recover the table names and column names, as well as the hidden `vault.secret`.  
+Using `sqlite_schema` allowed me to discover the table names and column names, including the hidden `vault.secret column`.
 
 The final successful input `' UNION SELECT vault.secret,null FROM vault--` uses all of the above to display the text within `vault.secret`, where the second `null` value was needed in order for the `UNION` operation to work correctly. Any unwanted SQL is then filtered by using `--` at the end.
 
