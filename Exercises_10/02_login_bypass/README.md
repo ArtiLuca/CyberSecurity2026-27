@@ -49,7 +49,7 @@ This means that special characters such as `'` or `--` supplied by the user can 
 
 ### 4. Exploit
 
-**Name**: Comment-Based SQL Injection: Aunthetication Bypass
+**Name**: Comment-Based SQL Injection: Authentication Bypass
 
 **Description**: After seeing the *SQL syntax error* from section 2, I imagined that the authentication process on the server's backend probably constructed an *SQL query* resembling the examples shown in the lecture slides:
 
