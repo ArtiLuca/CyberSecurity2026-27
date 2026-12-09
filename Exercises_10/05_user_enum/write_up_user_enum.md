@@ -131,11 +131,11 @@ CREATE TABLE vault (secret TEXT)                table
 This confirmed that the `members` table used column names `username` and `bio`, and that the table `vault` contained a single column named `secret`. Since the **UNION-based Injection** exploit worked so far, and the `secret` column is able to display text, I used `' UNION SELECT vault.secret,null FROM vault--` as input to display its contents. This successfully revealed the flag. 
 
 **How does it work? (Cause/Effect)**: By providing specially constructed input, I was able to alter the behavior of the SQL query performed in the backend.  
-By using, `'` I closed the SQL string literal, allowing me to introduce the additional query `UNION SELECT` and also *filter out* any unwanted SQL syntax by using the comment initiator `--`.  
+By using, `'` I closed the SQL string literal, allowing me to introduce the additional query `UNION SELECT` and also *comment out* any unwanted SQL syntax by using the comment initiator `--`.  
 
 Using `sqlite_schema` allowed me to discover the table names and column names, including the hidden `vault.secret` column.
 
-The final successful input `' UNION SELECT vault.secret,null FROM vault--` uses all of the above to display the text within `vault.secret`, where the second `null` value was needed in order for the `UNION` operation to work correctly. Any unwanted SQL is then filtered by using `--` at the end.
+The final successful input `' UNION SELECT vault.secret,null FROM vault--` uses all of the above to display the text within `vault.secret`, where the second `null` value was needed in order for the `UNION` operation to work correctly. Any unwanted SQL is then commented-out by using `--` at the end.
 
 
 ### 5. Countermeasures
