@@ -20,11 +20,11 @@ Write-up
 
 ### 2. Vulnerability
 
-**Primary Vulnerability**: `XOR encryption using short repeated key`
+**Primary Vulnerability**: `XOR encryption using a short repeated key`
 
 **Secondary Vulnerabilities (if any)**: -/-
 
-**Description**: The encrypted message uses a *XOR encryption* with a short repeated key, composed by a limited sample of characters (low *entropy*). Since *XOR* is **reversible**, I can take advantage of this and reverse the encryption by implementing a *brute-force* approach. 
+**Description**: The encrypted message uses *XOR encryption* with a short repeated key, composed of a limited sample of characters (low *entropy*). Since *XOR* is **reversible**, I can take advantage of this and reverse the encryption by implementing a *brute-force* approach. 
 
 **How did you identify it?**: The description gave me several clues: 
 
@@ -35,7 +35,7 @@ Write-up
 
 ### 3. Weakness
 
-**Description**: The underlying weakness stems from the fact that the *XOR encryption* uses a repeated key with low entropy and short length. Since the key is composed only using the letters of the alphabet, considering both uppercase and lowercase letters gives a key space of `52^n`. If the key length `n` is very short, this makes a *brute-force* attack very fast, also facilitated by the fact that we are given a *known plaintext string*, allowing for faster verification on whether the decrytion process was successful or not.
+**Description**: The underlying weakness stems from the fact that the *XOR encryption* uses a repeated key with low entropy and short length. Since the key is composed only using the letters of the alphabet, considering both uppercase and lowercase letters gives a key space of `52^n`. If the key length `n` is very short, this makes a *brute-force* attack very fast, also facilitated by the fact that we are given a *known plaintext string*, allowing for faster verification of whether the decryption process was successful or not.
 
 
 ### 4. Exploit
@@ -54,25 +54,25 @@ Key = 444d: CLASSIFIED TRANSMISSION - ENCRYPTED CHANNEL DELTA-MIKEOPERATIO
 ...(omitted)
 ```
 
-Within this decrypted *plaintext* I found the flag, enclosed in the hinted format `spritz{...}`.
+Within this decrypted *plaintext*, I found the flag, enclosed in the hinted format `spritz{...}`.
 
-**Counter measures/Difficulties**: Since CyberChef was allowed, this made this *brute-force* approach much easier. Otherwise, I would have had to implement a Python script myself for testing all possible combinations for incremental key-lengths.
+**Counter measures/Difficulties**: Since CyberChef was allowed, this made this *brute-force* approach much easier. Otherwise, I would have had to implement a Python script myself for testing all possible combinations for incremental key lengths.
 
 
 ### 5. Countermeasures
 
-**Name and briefly describe one Countermeasure**: The encryption should use a more secure and modern algorithm such as *AES-256* instead of a *XOR* with a short repeated key, as well as using a securely generate `256-bit` key (more *entropy*)
+**Name and briefly describe one Countermeasure**: The encryption should use a more secure and modern algorithm such as *AES-256* instead of a *XOR* with a short repeated key, and use a securely generated `256-bit` key (more *entropy*)
 
 **How would it affect your exploit?**: This would make the reversal of the encryption much harder, since the *brute-force* approach would now have to test a massive number of possibilities, `2^{256}` with *AES-256*, which with current technology is not feasible.
 
 
 ### 6. Comments
 
-Inspecting the encrypted file with `file` displayed `encrypted_message: PDP-11 executable not stripped - version 30`, seemingly on purpose to throw me off maybe...?
+Inspecting the encrypted file with `file` displayed `encrypted_message: PDP-11 executable not stripped - version 30`, seemingly on purpose to throw me off, maybe...?
 
 Using `cat` to view the encrypted message showed the contents as raw bytes with weird formatting, so I decided to simply use that as input in CyberChef.
 
-Initially, I tested most common occurrences using this small script:
+Initially, I tested the most common occurrences using this small script:
 
 ```py
 from collections import Counter
@@ -99,20 +99,20 @@ b'!' (int 33): 80
 **Note:** This part was not in my official exercise simulation and was only meant as practice in implementing a corresponding Python script.
 
 If no Internet access was allowed, I would have had to implement my own script to implement the same process done by CyberChef. 
-Knowing the key is composed only using letters of the alphabet, this means it could be made up by any of the `26+26 = 52` uppercase/lowercase letters:
+Knowing the key is composed only of letters of the alphabet, this means it could be made up of any of the `26+26 = 52` uppercase/lowercase letters:
 
 `letters = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ`.
 
-In particular, the file seems to contain *raw bytes*, therefore Python adds the character `b` since it represents a *bytes literal*. Also, I know that the text `spritz{` appears in the *plaintext*, so I can store this as `crib = b'spritz{` in the script.
+In particular, the file seems to contain *raw bytes*; therefore, Python adds the character `b` since it represents a *bytes literal*. Also, I know that the text `spritz{` appears in the *plaintext*, so I can store this as `crib = b'spritz{` in the script.
 
-The first script I tried was assuming that the key was made up by a single letter, which meant testing 52 possiblities.  
-Assuming the binary file was read and stored in *ciphertext*, I tried each single letter in `letters` and built a list `decrypted` by appending the result of *XORing* each byte in *ciphertext* with the single-letter key. 
+The first script I tried assumed that the key was made up of a single letter, which meant testing 52 possibilities.  
+Assuming the binary file was read and stored in *ciphertext*, I tried every single letter in `letters` and built a list `decrypted` by appending the result of *XORing* each byte in *ciphertext* with the single-letter key. 
 
-For each constructed list, I then checked if the `crib` was present in the recovered *plaintext*. If it was and the *plaintext* was coherent enough, it means very likely I found the key, and if not, I moved on to the next key. The single-letter key did not yield any results, therefore I tried implementing the same script for a key made up of two letters in `letters`, deciding to implement a variable-length script if the two-length key also yielded no results. 
+For each constructed list, I then checked if the `crib` was present in the recovered *plaintext*. If it was and the *plaintext* was coherent enough, it means very likely I found the key, and if not, I moved on to the next key. The single-letter key did not yield any results; therefore, I tried implementing the same script for a key made up of two letters in `letters`, deciding to implement a variable-length script if the two-length key also yielded no results. 
 
 However, the script testing two-length keys worked, displaying the same key `DM` found by CyberChef, followed by the same recovered *plaintext* (and flag).
 
-The script can be found in `brute_force_xor.py` and works off the same principle, using *XORs self-inverse property* and the known *plaintext* string to **reverse** the encryption and find the original *key* and recover the *plaintext*. 
+The script can be found in `brute_force_xor.py` and works off the same principle, using *XOR's self-inverse property* and the known *plaintext* string to **reverse** the encryption and find the original *key* and recover the *plaintext*. 
 
 
 
