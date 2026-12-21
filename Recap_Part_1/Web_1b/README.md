@@ -26,7 +26,7 @@ Write-up
 
 The developer also left a hint pointing to a text file containing a *TODO* list exposing more sensitive information. 
 
-**How did you identify it?**: Navigating to the address `http://localhost:8091/` shows a **University Library Catalog**, which allows users to input text into a search box to find books by title, author, or category. Searching the library catalog seemed to produce a *pattern-matching* search, as inputs such as `a` returned as results all books containing the letter `a` in any one of the columns of the table `'books`, as mentioned in the description. 
+**How did you identify it?**: Navigating to the address `http://localhost:8091/` shows a **University Library Catalog**, which allows users to input text into a search box to find books by title, author, or category. Searching the library catalog seemed to produce a *pattern-matching* search, as inputs such as `a` returned as results all books containing the letter `a` in any one of the columns of the table `books`, as mentioned in the description. 
 
 Knowing the `books` table contained columns `title`, `author`, `isbn`, `year`, and `category`, I assumed the underlying SQL query in the backend to be something like the query below, where I purposely don't make any assumptions about the type for each column:
 
