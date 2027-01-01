@@ -511,3 +511,397 @@ No additional introductory programs are necessary.
 Next: familiarize myself with GEF and continue with the official course material and Chapter 14 introductory exercises.
 
 The next skill to develop is identifying which parts of an unfamiliar program are relevant, rather than necessarily understanding every individual instruction.
+
+---
+
+## Addendum — Pwn.college Assembly Exercises (29–30/12/2026)
+
+Additional concepts encountered while completing the Registers, Arithmetic
+and Endianness challenges.
+
+### 1. GCC compilation flags
+
+The introductory reverse engineering exercises recommend compiling C programs using:
+
+```bash
+gcc -O0 -fno-stack-protector -no-pie -fno-pie -o toy toy.c
+```
+
+| Flag | Meaning |
+|---|---|
+| `-O0` | Disables most compiler optimizations, generally making assembly easier to relate to the source code. |
+| `-g` | Includes debugging information, useful when analysing a program with GDB. |
+| `-fno-stack-protector` | Disables compiler-generated stack protector checks. |
+| `-fno-pie` | Disables position-independent executable code generation. |
+| `-no-pie` | Instructs the linker not to produce a position-independent executable. |
+| `-o toy` | Specifies the output filename. |
+
+**PIE (Position-Independent Executable):** allows the executable to be loaded at different base addresses at runtime.
+
+Disabling PIE generally means that addresses within the main executable remain consistent between `objdump` and GDB.
+
+This does not mean that all memory addresses, such as those belonging to the stack, heap or shared libraries, remain constant.
+
+These compilation options are useful for educational exercises because they simplify analysis. They are not recommended security settings for production software.
+
+### 2. Static vs. dynamic analysis
+
+Two complementary approaches to reverse engineering:
+
+| Approach | Description | Example tool |
+|---|---|---|
+| Static analysis | Examine the compiled program without executing it. | `objdump` |
+| Dynamic analysis | Observe program behaviour, registers and memory during execution. | `gdb` |
+
+Static analysis may be sufficient for understanding arithmetic, control flow and constants embedded in a binary.
+
+Dynamic analysis is particularly useful for confirming hypotheses about program behaviour.
+
+#### objdump
+
+General syntax:
+
+```bash
+objdump [options] executable
+```
+
+Disassemble the executable using Intel syntax:
+
+```bash
+objdump -d -M intel ./program
+```
+
+Disassemble only the `main` function:
+
+```bash
+objdump -d -M intel --disassemble=main ./program
+```
+
+Display the section headers:
+
+```bash
+objdump -h ./program
+```
+
+Dump the contents of the read-only data section:
+
+```bash
+objdump -s -j .rodata ./program
+```
+
+| Option | Meaning |
+|---|---|
+| `-d` | Disassemble machine instructions. |
+| `-M intel` | Use Intel assembly syntax. |
+| `--disassemble=main` | Disassemble the specified function. |
+| `-h` | Display section headers. |
+| `-s` | Display raw section contents. |
+| `-j SECTION` | Restrict inspection to a specified section. |
+
+In disassembly output, we can generally distinguish:
+
+```text
+Address    Machine code   Assembly instruction
+
+40132a:    48 8d 45 f8     lea rax,[rbp-0x8]
+```
+
+Unlike GDB, these commands do not execute the program.
+
+### 3. Additional arithmetic and bitwise instructions
+
+Following Intel syntax, the destination operand generally comes first.
+
+| Instruction | Example | Equivalent operation |
+|---|---|---|
+| `add` | `add eax,5` | `eax += 5` |
+| `sub` | `sub eax,5` | `eax -= 5` |
+| `imul` | `imul eax,edx` | `eax *= edx` |
+| `shl` | `shl eax,4` | `eax <<= 4` |
+| `shr` | `shr eax,4` | Logical right shift by 4 bits |
+| `xor` | `xor eax,0xff` | `eax ^= 0xff` |
+| `and` | `and eax,0xff` | `eax &= 0xff` |
+| `or` | `or eax,0xff` | `eax \|= 0xff` |
+
+For fixed-width unsigned arithmetic, a left shift by `n` bits is equivalent to multiplication by `2^n`, discarding bits that exceed the operand width.
+
+For example, assuming no overflow:
+
+```asm
+shl eax,4
+```
+
+is equivalent to multiplying the value by 16.
+
+**Note:** Although `imul` is a signed multiplication instruction, its two-operand form produces the same lower-width result as unsigned multiplication. This is relevant when only the lower 32 bits are retained.
+
+### 4. Fixed-width arithmetic and integer wraparound
+
+A 32-bit unsigned integer can represent values from:
+
+```text
+0 to 2^32 - 1
+```
+
+Or equivalently:
+
+```text
+0x00000000 to 0xffffffff
+```
+
+When unsigned arithmetic exceeds this range, the result wraps around modulo `2^32`.
+
+For example:
+
+```text
+0xffffffff + 1 = 0x00000000
+```
+
+Python integers have arbitrary precision, so this wraparound does not occur automatically.
+
+To simulate a 32-bit unsigned value in Python:
+
+```python
+MASK32 = 0xffffffff
+
+value = (value + 1) & MASK32
+```
+
+The mask preserves only the lower 32 bits.
+
+General masks:
+
+| Integer width | Mask |
+|---|---|
+| 8 bits | `0xff` |
+| 16 bits | `0xffff` |
+| 32 bits | `0xffffffff` |
+| 64 bits | `0xffffffffffffffff` |
+
+This technique is useful when reconstructing arithmetic operations performed on fixed-width registers or memory operands.
+
+### 5. Reversing arithmetic operations
+
+Certain operations can be reversed if the applied operands are known.
+
+| Original operation | Inverse operation |
+|---|---|
+| `x + k` | Subtract `k` |
+| `x - k` | Add `k` |
+| `x ^ k` | XOR with `k` again |
+
+XOR is its own inverse:
+
+```text
+(x ^ k) ^ k = x
+```
+
+When reversing a sequence of operations, apply the inverses in reverse order.
+
+Example:
+
+```python
+MASK32 = 0xffffffff
+
+# Forward computation
+result = ((x ^ key) - constant) & MASK32
+
+# Reverse computation
+x = ((result + constant) ^ key) & MASK32
+```
+
+Not every operation is necessarily reversible.
+
+For example, bit shifts can discard information, and multiplication may not have a unique inverse under fixed-width modular arithmetic.
+
+### 6. Recognizing scanf in assembly
+
+Consider:
+
+```c
+scanf("%d %d %d", &a, &b, &c);
+```
+
+Under the System V AMD64 calling convention:
+
+| Register | Contents |
+|---|---|
+| `rdi` | Address of the format string |
+| `rsi` | Address of `a` |
+| `rdx` | Address of `b` |
+| `rcx` | Address of `c` |
+
+The compiler may initialize these registers in any order. Their argument positions remain determined by the calling convention.
+
+The `lea` instructions before the call are particularly useful for identifying where input variables are stored in the stack frame.
+
+For example:
+
+```asm
+lea rcx,[rbp-0x10]
+lea rdx,[rbp-0xc]
+lea rsi,[rbp-0x8]
+```
+
+Therefore:
+
+```text
+a -> [rbp-0x8]
+b -> [rbp-0xc]
+c -> [rbp-0x10]
+```
+
+After `scanf` returns, `eax` contains its return value: the number of input items successfully assigned, or EOF if an input failure occurs before the first assignment.
+
+A common pattern is:
+
+```asm
+call scanf
+cmp  eax,3
+je   valid_input
+```
+
+This checks whether three input values were successfully read and assigned.
+
+The return value in `eax` is not itself one of the user-supplied values.
+
+**Additional observation:** Before variadic functions such as `printf` and `scanf`, the compiler often clears `eax`. Under the System V AMD64 calling convention, `al` communicates an upper bound on the number of vector registers used for passing arguments.
+
+### 7. Endianness (byte order)
+
+Endianness describes the order in which the bytes of a multi-byte value are stored in memory.
+
+- **Big-endian:** most significant byte at the lowest memory address.
+- **Little-endian:** least significant byte at the lowest memory address.
+
+x86-64 uses little-endian byte order.
+
+For example, the 64-bit integer:
+
+```text
+0x1122334455667788
+```
+
+has the following little-endian memory representation:
+
+```text
+Address:   A   A+1 A+2 A+3 A+4 A+5 A+6 A+7
+Bytes:     88  77  66  55  44  33  22  11
+```
+
+The bytes are stored in the opposite order from the usual written hexadecimal representation.
+
+**Important:** Reverse whole bytes (pairs of hexadecimal digits), not individual hexadecimal digits.
+
+Endianness does not change the numerical value itself. It changes how its bytes are represented in memory.
+
+#### Python conversion
+
+Convert a sequence of hexadecimal bytes into an integer by interpreting the bytes in little-endian order:
+
+```python
+raw = bytes.fromhex("88 77 66 55 44 33 22 11")
+
+value = int.from_bytes(raw, byteorder="little")
+
+print(hex(value))
+# 0x1122334455667788
+```
+
+The opposite conversion:
+
+```python
+value = 0x1122334455667788
+
+raw = value.to_bytes(8, byteorder="little")
+
+print(raw.hex(" "))
+# 88 77 66 55 44 33 22 11
+```
+
+### 8. Inspecting read-only data (.rodata)
+
+An ELF executable generally contains several sections.
+
+Common examples:
+
+| Section | Typical contents |
+|---|---|
+| `.text` | Executable machine instructions |
+| `.rodata` | Read-only constants and string literals |
+| `.data` | Initialized writable data |
+| `.bss` | Zero-initialized writable data |
+
+To inspect constants stored in `.rodata`:
+
+```bash
+objdump -s -j .rodata ./program
+```
+
+Example output:
+
+```text
+402020 88776655 44332211 48656c6c 6f000000
+```
+
+The first column is the address of the first displayed byte.
+
+The following columns contain raw bytes in increasing address order.
+
+Each group of eight hexadecimal digits represents four bytes, not necessarily a single 32-bit integer.
+
+In this example, the first eight bytes at address `0x402020` represent the little-endian 64-bit integer `0x1122334455667788`.
+
+### 9. GDB — Additional inspection commands
+
+#### Automatic display
+
+Instead of manually examining a register or memory address after every instruction, GDB can automatically display its contents whenever execution stops.
+
+```gdb
+display/x $eax
+display/1wx $rbp-4
+```
+
+The first command displays the register contents in hexadecimal.
+
+The second displays the 32-bit memory value at address `rbp-4` in hexadecimal.
+
+Manage automatic displays with:
+
+```gdb
+info display
+undisplay 1
+```
+
+Local variable displays are meaningful only while the corresponding stack frame is active.
+
+#### Inspecting byte order
+
+```gdb
+x/8xb 0x402020
+```
+
+Displays eight individual bytes in increasing memory-address order.
+
+```gdb
+x/1xg 0x402020
+```
+
+Displays the same eight bytes interpreted as one 64-bit hexadecimal value according to the target architecture's byte order.
+
+Remember that inspecting raw bytes and inspecting the numerical value represented by those bytes are different operations.
+
+### 10. Practical reverse engineering approach
+
+From these introductory exercises, a useful workflow is:
+
+1. Disassemble the relevant function.
+2. Identify input collection and the corresponding variables.
+3. Identify comparisons and conditional branches.
+4. Isolate the instructions relevant to the calculation.
+5. Reconstruct the arithmetic or logical expression.
+6. Reproduce the computation in Python when useful.
+7. Use GDB to verify assumptions if static analysis is insufficient.
+
+The objective is not necessarily to explain every assembly instruction, but to understand enough of the program to reconstruct its relevant behaviour.
